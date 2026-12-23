@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef">
+<title>Menu del nido</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f5ef;--card:#fffefa;--ink:#26352e;--muted:#758078;
+  --accent:#557b62;--accent-dark:#365b43;--line:#e8e5dc;
+  --soft:#edf3ec;--orange:#b87542;--shadow:0 8px 26px rgba(39,54,43,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,520px);margin:0 auto;padding:22px 17px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 20px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:23px}
+h1{font-size:20px;line-height:1.15;margin:0;font-weight:750;letter-spacing:-.4px}
+.subbrand{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{font-size:11px;color:var(--accent-dark);background:var(--soft);border-radius:99px;padding:7px 10px;font-weight:700}
+.date-card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:18px;box-shadow:var(--shadow)}
+.date-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:750}
+.week{font-size:12px;color:var(--accent-dark);background:var(--soft);padding:7px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+.date-title{font-size:27px;font-weight:780;letter-spacing:-.8px;margin:9px 0 2px;text-transform:capitalize}
+.date-full{font-size:13px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:9px;margin-top:17px}
+.nav button,.today{border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);height:42px;font-size:14px;font-weight:650}
+.nav button{width:43px;font-size:21px}
+.today{padding:0 15px;flex:1}
+.date-input{width:44px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;color:var(--ink)}
+.section-title{font-size:14px;font-weight:750;margin:22px 3px 11px}
+.menu-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 17px;box-shadow:var(--shadow)}
+.meal{display:grid;grid-template-columns:37px 1fr;gap:11px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
+.meal:last-child{border-bottom:0}
+.meal-icon{width:35px;height:35px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:17px}
+.meal-label{font-size:11px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.65px;margin:1px 0 4px}
+.meal-value{font-size:15px;line-height:1.4;font-weight:620}
+.snack{margin-top:12px;background:#f4eee5;border-radius:16px;padding:14px 15px;display:flex;gap:11px;align-items:flex-start}
+.snack .meal-label{color:#98704e}
+.snack .meal-value{font-size:14px;font-weight:550}
+.notice{background:#fff8e9;border:1px solid #f0dfbd;border-radius:15px;padding:14px;color:#765a35;font-size:13px;line-height:1.45;margin-top:16px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;color:var(--muted);line-height:1.5}
+.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}
+footer{font-size:11px;color:var(--muted);text-align:center;margin:22px 8px 0;line-height:1.5}
+details{margin-top:17px}
+summary{font-size:12px;color:var(--muted);cursor:pointer}
+.settings{font-size:12px;color:var(--muted);line-height:1.6;padding:10px 2px}
+.settings code{background:#eeeae0;padding:2px 4px;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s,transform .15s}button:active{transform:scale(.98)}}
+
+.month-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin-top:14px;box-shadow:var(--shadow)}
+.month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.month-name{font-weight:750;text-transform:capitalize}.month-nav{display:flex;gap:7px}.month-nav button,.day-nav button{border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);height:36px;min-width:38px;font-size:18px}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekdays div{text-align:center;color:var(--muted);font-size:10px;font-weight:750;padding:4px 0}.day{height:39px;border:1px solid transparent;border-radius:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:600}.day.closed{background:#fff0ef;color:#b64040;border-color:#f1d2cf}.day.selected{background:var(--accent);color:white;border-color:var(--accent)}.day.selected.closed{background:#b64040;border-color:#b64040;color:#fff}.day.muted{opacity:.3}.day.today:not(.selected){outline:2px solid #9db49f;outline-offset:-2px}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;font-size:10px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#b64040}.dot.green{background:var(--accent)}
+.day-nav{display:flex;gap:8px;margin-top:14px}.day-nav button{font-size:13px;padding:0 12px}.day-nav .today{flex:1;font-weight:700}
+.closed-notice{background:#fff0ef;border:1px solid #f1d2cf;border-radius:16px;padding:17px;color:#8f3835;font-size:13px;line-height:1.5}.closed-notice strong{display:block;color:#812d2a;font-size:16px;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <div class="logo">🍽️</div>
+    <div><h1>Menu del nido</h1><div class="subbrand">Il Castello Incantato · 2026/2027</div></div>
+  </div>
+  <div class="pill">Funziona offline</div>
+</header>
+
+<section class="date-card">
+  <div class="date-top">
+    <div class="eyebrow" id="day-label">Menu del giorno</div>
+    <div class="week" id="week-label">Settimana —</div>
+  </div>
+  <div class="date-title" id="date-title">—</div>
+  <div class="date-full" id="date-full"></div>
+  <div class="day-nav">
+    <button type="button" id="prev" aria-label="Giorno precedente">‹</button>
+    <button type="button" class="today" id="today">Oggi</button>
+    <button type="button" id="next" aria-label="Giorno successivo">›</button>
+  </div>
+</section>
+
+<section class="month-panel">
+  <div class="month-head"><div class="month-name" id="month-name"></div><div class="month-nav"><button id="prev-month" aria-label="Mese precedente">‹</button><button id="next-month" aria-label="Mese successivo">›</button></div></div>
+  <div class="weekdays"><div>LUN</div><div>MAR</div><div>MER</div><div>GIO</div><div>VEN</div><div>SAB</div><div>DOM</div></div>
+  <div class="calendar" id="calendar"></div>
+  <div class="legend"><span><i class="dot green"></i>Giorno con menu</span><span><i class="dot"></i>Chiuso / non disponibile</span></div>
+</section>
+
+<div class="section-title" id="menu-heading">Pranzo</div>
+<section id="menu-area"></section>
+<div id="snack-area"></div>
+
+<div class="notice" id="notice">Le chiusure sono configurate fino al 30 marzo 2027. Il calendario dei menu termina il 31 marzo 2027.</div>
+
+<details>
+  <summary>Impostazioni del calendario</summary>
+  <div class="settings">
+    Anchor attuale: <strong>lunedì 21 dicembre 2026 = settimana 4</strong>.<br>
+    A gennaio aggiorneremo solo <code>ANCHOR_MONDAY</code> e <code>ANCHOR_WEEK</code> quando saprai da quale settimana riparte il nido. Durante le chiusure la rotazione continua matematicamente, in attesa del riallineamento.
+  </div>
+</details>
+<footer>Menu trascritto dal calendario autunno-inverno 2026/2027 fornito dal nido.</footer>
+</main>
+
+<script>
+"use strict";
+
+// Riferimento: la settimana che inizia lunedì 21/12/2026 è la settimana 4.
+const ANCHOR_MONDAY = "2026-12-21";
+const ANCHOR_WEEK = 4;
+
+const menus = {
+  1: [
+    {first:"Pasta al pesto di zucchine", second:"Svizzera di manzo ai ferri", side:"Carote al vapore", fruit:"Frutta fresca + pane", snack:"Yogurt alla frutta"},
+    {first:"Ravioli al pomodoro", second:"Polpettine di verdure", side:"Spinaci alla parmigiana", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Crema di piselli con pastina", second:"Stracchino", side:"Insalata", fruit:"Frutta fresca + pane", snack:"Focaccia"},
+    {first:"Risotto con zucca", second:"Arrosto di tacchino al forno", side:"Finocchi gratinati", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Crema di patate c/crostini", second:"Filetto di merluzzo al forno", side:"Verdura cruda mista", fruit:"Frutta fresca + pane", snack:"Biscotti + latte"}
+  ],
+  2: [
+    {first:"Crema di legumi con orzo", second:"Hamburger di verdura", side:"Carote julienne", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Pasta ricotta e pomodoro", second:"Merluzzo gratinato al mais", side:"Purè di patate", fruit:"Frutta fresca + pane", snack:"Yogurt alla frutta"},
+    {first:"Risotto alle verdure", second:"Svizzera di pollo e tacchino ferri", side:"Zucchine all’olio", fruit:"Frutta fresca + pane", snack:"Crackers + succo"},
+    {first:"Pizza margherita (primo piatto)", second:"Prosciutto cotto (secondo piatto)", side:"Fagiolini al vapore", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Pasta olio e parmigiano", second:"Bastoncini di pesce al forno", side:"Insalata", fruit:"Frutta fresca + pane", snack:"Torta di mele"}
+  ],
+  3: [
+    {first:"Pasta o polenta al pomodoro", second:"Straccetti di maiale al limone", side:"Insalata", fruit:"Frutta fresca + pane", snack:"Yogurt alla frutta"},
+    {first:"Pasta al sugo di pesce", second:"Sformato di bietola e carote", side:"Spinaci all’olio", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Crema di lenticchie con farro", second:"Grana da pasto", side:"Patate al forno", fruit:"Frutta fresca + pane", snack:"Focaccia"},
+    {first:"Risotto allo zafferano", second:"Cotoletta pesce forno", side:"Zucchine trifolate", fruit:"Frutta fresca", snack:"Frutta fresca"},
+    {first:"Gramigna semola al ragù di carne", second:"Tortino agli spinaci", side:"Carote julienne", fruit:"Frutta fresca", snack:"Ciambella"}
+  ],
+  4: [
+    {first:"Pasta alle verdurine", second:"Filetto di merluzzo gratinato", side:"Purè di patate", fruit:"Frutta fresca + pane", snack:"Latte + biscotti"},
+    {first:"Pasta olio e grana", second:"Cosce di pollo al forno", side:"Insalata", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Riso al pomodoro", second:"Polpette di pesce al forno", side:"Macedonia di verdure all’olio", fruit:"Frutta fresca + pane", snack:"Yogurt alla frutta"},
+    {first:"Pizza margherita (primo piatto)", second:"Prosciutto cotto (secondo piatto)", side:"Carote julienne", fruit:"Frutta fresca + pane", snack:"Frutta fresca"},
+    {first:"Crema di fagioli con riso", second:"Frittatina alle erbette", side:"Zucchine al vapore", fruit:"Frutta fresca + pane", snack:"Streghette"}
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const parseDate = s => { const [y,m,d]=s.split("-").map(Number); return new Date(Date.UTC(y,m-1,d)); };
+const iso = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`;
+const addDays = (d,n) => new Date(d.getTime()+n*86400000);
+const mondayOf = d => addDays(d,-((d.getUTCDay()+6)%7));
+const dayDiff = (a,b) => Math.round((a-b)/86400000);
+const fmt = (d,o) => new Intl.DateTimeFormat("it-IT",{timeZone:"UTC",...o}).format(d);
+const anchor = parseDate(ANCHOR_MONDAY);
+const LAST_MENU_DATE = "2027-03-31";
+const CLOSURES = [
+  {start:"2026-12-24",end:"2027-01-06",label:"Chiusura natalizia"},
+  {start:"2027-03-25",end:"2027-03-30",label:"Chiusura del nido"}
+];
+const HOLIDAYS = {
+  "2026-11-01":"Ognissanti", "2026-12-08":"Immacolata Concezione",
+  "2026-12-25":"Natale", "2026-12-26":"Santo Stefano",
+  "2027-01-01":"Capodanno", "2027-01-06":"Epifania",
+  "2027-03-28":"Pasqua", "2027-03-29":"Lunedì dell'Angelo (Pasquetta)"
+};
+let selectedDate = iso(new Date());
+let visibleMonth = parseDate(selectedDate.slice(0,7)+"-01");
+
+function closureReason(d){
+  const s=iso(d), dow=d.getUTCDay();
+  if(s>LAST_MENU_DATE) return "Il calendario dei menu termina il 31 marzo 2027.";
+  if(dow===0||dow===6) return "Sabato e domenica: il calendario prevede menu solo dal lunedì al venerdì.";
+  const c=CLOSURES.find(x=>s>=x.start&&s<=x.end);
+  if(c) return c.label+".";
+  if(HOLIDAYS[s]) return "Festività nazionale: "+HOLIDAYS[s]+".";
+  return null;
+}
+function weekFor(d){
+  const weeks=Math.floor(dayDiff(mondayOf(d),anchor)/7);
+  return ((ANCHOR_WEEK-1+weeks%4+4)%4)+1;
+}
+function foodIcon(text,kind){
+  const t=text.toLowerCase();
+  if(kind==="first"){
+    if(/risotto|riso/.test(t))return "🍚";
+    if(/pizza/.test(t))return "🍕";
+    if(/crema/.test(t))return "🥣";
+    if(/polenta/.test(t))return "🍲";
+    return "🍝";
+  }
+  if(/merluzzo|pesce|bastoncini|cotoletta pesce/.test(t))return "🐟";
+  if(/pollo|tacchino/.test(t))return "🍗";
+  if(/manzo|svizzera|hamburger|polpett|straccetti|maiale|arrosto|ragù|ragu/.test(t))return "🥩";
+  if(/frittatina|uova/.test(t))return "🥚";
+  if(/stracchino|grana|prosciutto/.test(t))return "🧀";
+  if(/bietola|spinaci|verdure|verdura|zucchine|carote|insalata|fagiolini|finocchi|patate/.test(t))return "🥕";
+  if(/frutta|mela/.test(t))return "🍎";
+  if(/pane/.test(t))return "🍞";
+  if(/latte|yogurt/.test(t))return "🥛";
+  if(/pizza/.test(t))return "🍕";
+  if(/riso/.test(t))return "🍚";
+  if(/tortino|sformato/.test(t))return "🥘";
+  return kind==="side"?"🥗":"🍽️";
+}
+function render(dateString){
+  const d=parseDate(dateString), reason=closureReason(d), week=weekFor(d);
+  const today=iso(parseDate(iso(new Date())));
+  $("date-picker") && ($("date-picker").value=dateString);
+  $("date-title").textContent=fmt(d,{weekday:"long"});
+  $("date-full").textContent=fmt(d,{day:"numeric",month:"long",year:"numeric"});
+  $("week-label").textContent=reason?"Nessun menu":`Settimana ${week}`;
+  $("day-label").textContent=dateString===today?"Menu di oggi":"Giorno selezionato";
+  const area=$("menu-area"), snackArea=$("snack-area"); area.innerHTML=""; snackArea.innerHTML="";
+  if(reason){
+    const box=document.createElement("div");box.className="closed-notice";
+    const strong=document.createElement("strong");strong.textContent="🚫 Nido chiuso / menu non previsto";
+    box.append(strong,document.createTextNode(reason));area.append(box);return;
+  }
+  const meal=menus[week][d.getUTCDay()-1];
+  const rows=[[foodIcon(meal.first,"first"),"Primo",meal.first],[foodIcon(meal.second,"second"),"Secondo",meal.second],[foodIcon(meal.side,"side"),"Contorno",meal.side],[foodIcon(meal.fruit,"fruit"),"Frutta",meal.fruit]];
+  const card=document.createElement("div");card.className="menu-card";
+  rows.forEach(([icon,label,value])=>{
+    const row=document.createElement("div");row.className="meal";
+    const ico=document.createElement("div");ico.className="meal-icon";ico.textContent=icon;
+    const content=document.createElement("div"),lab=document.createElement("div"),val=document.createElement("div");
+    lab.className="meal-label";lab.textContent=label;val.className="meal-value";val.textContent=value;
+    content.append(lab,val);row.append(ico,content);card.append(row);
+  });area.append(card);
+  const snack=document.createElement("div");snack.className="snack";
+  snack.innerHTML='<div class="meal-icon">🍪</div><div><div class="meal-label">Merenda</div><div class="meal-value"></div></div>';
+  snack.querySelector(".meal-value").textContent=meal.snack;snackArea.append(snack);
+}
+function renderCalendar(){
+  const y=visibleMonth.getUTCFullYear(),m=visibleMonth.getUTCMonth();
+  $("month-name").textContent=fmt(visibleMonth,{month:"long",year:"numeric"});
+  const first=parseDate(`${y}-${String(m+1).padStart(2,"0")}-01`), offset=(first.getUTCDay()+6)%7;
+  const start=addDays(first,-offset),cal=$("calendar");cal.innerHTML="";
+  const today=iso(parseDate(iso(new Date())));
+  for(let i=0;i<42;i++){
+    const d=addDays(start,i),s=iso(d),reason=closureReason(d),b=document.createElement("button");
+    b.type="button";b.className="day";b.textContent=d.getUTCDate();
+    if(d.getUTCMonth()!==m)b.classList.add("muted");
+    if(reason)b.classList.add("closed");
+    if(s===selectedDate)b.classList.add("selected");
+    if(s===today)b.classList.add("today");
+    b.title=reason||`Settimana ${weekFor(d)}`;
+    b.setAttribute("aria-label",fmt(d,{weekday:"long",day:"numeric",month:"long"})+(reason?", "+reason:""));
+    b.addEventListener("click",()=>{selectedDate=s;render(selectedDate);renderCalendar();});cal.append(b);
+  }
+}
+function shift(n){selectedDate=iso(addDays(parseDate(selectedDate),n));visibleMonth=parseDate(selectedDate.slice(0,7)+"-01");render(selectedDate);renderCalendar();}
+$("prev").addEventListener("click",()=>shift(-1));$("next").addEventListener("click",()=>shift(1));
+$("today").addEventListener("click",()=>{selectedDate=iso(parseDate(iso(new Date())));visibleMonth=parseDate(selectedDate.slice(0,7)+"-01");render(selectedDate);renderCalendar();});
+$("prev-month").addEventListener("click",()=>{visibleMonth=parseDate(iso(new Date(Date.UTC(visibleMonth.getUTCFullYear(),visibleMonth.getUTCMonth()-1,1))));renderCalendar();});
+$("next-month").addEventListener("click",()=>{visibleMonth=parseDate(iso(new Date(Date.UTC(visibleMonth.getUTCFullYear(),visibleMonth.getUTCMonth()+1,1))));renderCalendar();});
+render(selectedDate);renderCalendar();
+</script>
+</body>
+</html>
